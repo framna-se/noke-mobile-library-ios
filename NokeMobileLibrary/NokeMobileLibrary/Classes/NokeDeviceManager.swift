@@ -330,7 +330,7 @@ public class NokeDeviceManager: NSObject, CBCentralManagerDelegate, NokeDeviceDe
     public func connectToNokeDevice(_ noke:NokeDevice, onSuccess: (() -> Void)? = nil, onFailure: (() -> Void)? = nil) {
         self.insertNokeDevice(noke)
         // TODO: JOFF - Handle connection state for Ion 2
-        let connectionOptions : [String: AnyObject] = [CBConnectPeripheralOptionNotifyOnDisconnectionKey: NSNumber.init(value: true as Bool)]
+        let connectionOptions : [String: AnyObject] = [CBConnectPeripheralOptionNotifyOnDisconnectionKey: NSNumber.init(value: false as Bool)]
         if (noke.peripheral != nil){
             cm.connect(noke.peripheral!, options: connectionOptions)
         }
