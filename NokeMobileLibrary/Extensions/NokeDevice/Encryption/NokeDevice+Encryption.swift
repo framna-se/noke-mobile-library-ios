@@ -7,6 +7,10 @@
 
 import Foundation
 import CoreBluetooth
+// SPM builds the C AES code as a separate module; CocoaPods folds it into the umbrella framework.
+#if canImport(NokeMobileLibraryC)
+import NokeMobileLibraryC
+#endif
 
 extension NokeDevice {
     /**
